@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Lyrics Animation</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,300;1,400&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            margin: 0;
+            background: #07080c;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        /* Stars */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image:
+                radial-gradient(1px 1px at 10% 15%, rgba(139,124,246,0.5) 0%, transparent 100%),
+                radial-gradient(1px 1px at 75% 10%, rgba(192,132,252,0.4) 0%, transparent 100%),
+                radial-gradient(1.5px 1.5px at 45% 60%, rgba(139,124,246,0.3) 0%, transparent 100%),
+                radial-gradient(1px 1px at 85% 40%, rgba(226,200,122,0.25) 0%, transparent 100%),
+                radial-gradient(1px 1px at 8% 75%, rgba(192,132,252,0.35) 0%, transparent 100%),
+                radial-gradient(1px 1px at 55% 88%, rgba(139,124,246,0.25) 0%, transparent 100%),
+                radial-gradient(1px 1px at 30% 35%, rgba(226,200,122,0.2) 0%, transparent 100%),
+                radial-gradient(1px 1px at 92% 70%, rgba(192,132,252,0.3) 0%, transparent 100%),
+                radial-gradient(1px 1px at 20% 90%, rgba(139,124,246,0.2) 0%, transparent 100%),
+                radial-gradient(1px 1px at 65% 25%, rgba(226,200,122,0.15) 0%, transparent 100%);
+            pointer-events: none;
+            z-index: 0;
+            animation: twinkle 5s ease-in-out infinite alternate;
+        }
+
+        @keyframes twinkle {
+            0%   { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+
+        /* Center glow */
+        body::after {
+            content: '';
+            position: fixed;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 800px; height: 500px;
+            background: radial-gradient(ellipse, rgba(139,124,246,0.08) 0%, transparent 65%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Top glow bar */
+        .top-bar {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent 0%, rgba(139,124,246,0.5) 30%, rgba(192,132,252,0.5) 70%, transparent 100%);
+            z-index: 2;
+        }
+
+        /* Bottom glow bar */
+        .bottom-bar {
+            position: fixed;
+            bottom: 0; left: 0; right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent 0%, rgba(139,124,246,0.3) 50%, transparent 100%);
+            z-index: 2;
+        }
+
+        /* Song label top */
+        .song-label {
+            position: fixed;
+            top: 2.2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 11px;
+            font-weight: 300;
+            font-style: italic;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: rgba(139,124,246,0.5);
+            z-index: 2;
+            white-space: nowrap;
+        }
+
+        /* Decorative side lines */
+        .side-left, .side-right {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 1px;
+            height: 120px;
+            z-index: 2;
+        }
+
+        .side-left {
+            left: 2.5rem;
+            background: linear-gradient(to bottom, transparent, rgba(139,124,246,0.3), transparent);
+        }
+
+        .side-right {
+            right: 2.5rem;
+            background: linear-gradient(to bottom, transparent, rgba(192,132,252,0.3), transparent);
+        }
+
+        /* Main lyrics */
+        #lyrics {
+            position: relative;
+            z-index: 1;
+            color: #ede9ff;
+            font-size: clamp(22px, 4vw, 42px);
+            font-weight: 300;
+            font-style: italic;
+            text-align: center;
+            width: 75%;
+            max-width: 760px;
+            line-height: 1.5;
+            letter-spacing: 0.02em;
+            text-shadow:
+                0 0 40px rgba(139,124,246,0.45),
+                0 0 80px rgba(139,124,246,0.15);
+            opacity: 0;
+            animation: fade 4s ease-in-out;
+        }
+
+        @keyframes fade {
+            0%   { opacity: 0; transform: translateY(20px); }
+            20%  { opacity: 1;  transform: translateY(0); }
+            80%  { opacity: 1; }
+            100% { opacity: 0; transform: translateY(-20px); }
+        }
+
+        /* Bottom credit */
+        .credit {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 10px;
+            font-style: italic;
+            letter-spacing: 0.18em;
+            color: rgba(74,72,96,0.6);
+            z-index: 2;
+            white-space: nowrap;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar"></div>
+    <div class="bottom-bar"></div>
+    <div class="side-left"></div>
+    <div class="side-right"></div>
+    <div class="song-label">What if I miss you for the rest of my life</div>
+    <div id="lyrics"></div>
+    <div class="credit"> · </div>
+
+    <script>
+        const lines = [
+            "I have built a house where I wait for your return",
+            "I only want you to be mine and not a lesson learned",
+            "And I will wait and wait and wait until this city burns",
+            "I will wait and wait and wait and live on what we were"
+        ];
+        let index = 0;
+        const lyrics = document.getElementById("lyrics");
+        function showLyrics() {
+            lyrics.style.animation = "none";
+            void lyrics.offsetWidth;
+            lyrics.textContent = lines[index];
+            lyrics.style.animation = "fade 4s ease-in-out";
+            index++;
+            if(index >= lines.length){
+                index = 0;
+            }
+        }
+        showLyrics();
+        setInterval(showLyrics, 4000);
+    </script>
+</body>
+</html>
